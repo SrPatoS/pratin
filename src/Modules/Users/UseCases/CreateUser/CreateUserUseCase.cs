@@ -1,4 +1,6 @@
-﻿namespace pratin_backend.Modules.Users.UseCases.CreateUser;
+﻿using pratin_backend.Helpers;
+
+namespace pratin_backend.Modules.Users.UseCases.CreateUser;
 
 public class CreateUserUseCase(IUsersRepository usersRepository)
 {
@@ -16,7 +18,7 @@ public class CreateUserUseCase(IUsersRepository usersRepository)
         {
             Name = command.Name,
             Email = command.Email,
-            PasswordHash = command.Password
+            PasswordHash = HashPasswordHelper.HashPassword(command.Password)
         };
 
         await _usersRepository.AddAsync(user);
