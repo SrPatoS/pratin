@@ -1,0 +1,23 @@
+using pratin_backend.Modules.Users;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddOpenApi();
+
+// Register Modules
+builder.Services.AddUsersModule(builder.Configuration);
+
+builder.Services.AddControllers();
+
+var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+
+//app.UseHttpsRedirection();
+
+app.MapControllers();
+
+app.Run();
